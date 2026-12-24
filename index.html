@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B0E14" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Zone Recovery" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <title>Zone Recovery 앱 설치</title>
+    <link
+      rel="stylesheet"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <script>
+      // If already launched as an installed standalone PWA, jump straight into the app
+      (function () {
+        var isStandalone =
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.navigator.standalone === true;
+        if (isStandalone) {
+          window.location.replace('https://jjundev.github.io/project-chris/');
+        }
+      })();
+    </script>
+    <style>
+      :root {
+        --bg: #0b0e14;
+        --surface: #141923;
+        --surface-elevated: #1b2230;
+        --border: rgba(255, 255, 255, 0.08);
+        --text-primary: #f5f7fb;
+        --text-secondary: #9aa4b8;
+        --accent: #3653e6;
+        --accent-hover: #4763f0;
+        --accent-pressed: #2a44c9;
+        --success-bg: rgba(34, 197, 94, 0.14);
+        --success-text: #4ade80;
+        --sheet-backdrop: rgba(0, 0, 0, 0.6);
+      }
+
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f4f6fa;
+          --surface: #ffffff;
+          --surface-elevated: #eef2f8;
+          --border: rgba(15, 23, 42, 0.08);
+          --text-primary: #111827;
+          --text-secondary: #5b6475;
+          --accent: #3653e6;
+          --accent-hover: #2c46cf;
+          --accent-pressed: #233ab5;
+          --success-bg: rgba(22, 163, 74, 0.12);
+          --success-text: #15803d;
+          --sheet-backdrop: rgba(15, 23, 42, 0.45);
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100dvh;
+        background: var(--bg);
+        color: var(--text-primary);
+        font-family:
+          'Pretendard Variable',
+          Pretendard,
+          -apple-system,
+          BlinkMacSystemFont,
+          system-ui,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+      }
+
+      .card {
+        width: 100%;
+        max-width: 390px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        padding: 36px 24px 28px;
+        text-align: center;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+      }
+
+      .app-icon {
+        width: 88px;
+        height: 88px;
+        border-radius: 22px;
+        margin: 0 auto 20px;
+        display: block;
+        box-shadow: 0 12px 28px rgba(54, 83, 230, 0.35);
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: var(--surface-elevated);
+        color: var(--text-secondary);
+        margin-bottom: 12px;
+      }
+
+      .badge.installed {
+        background: var(--success-bg);
+        color: var(--success-text);
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .subtitle {
+        margin: 0 0 28px;
+        font-size: 15px;
+        line-height: 1.55;
+        color: var(--text-secondary);
+        word-break: keep-all;
+      }
+
+      .primary-btn {
+        width: 100%;
+        height: 56px;
+        border: 0;
+        border-radius: 16px;
+        background: var(--accent);
+        color: #ffffff;
+        font-family: inherit;
+        font-size: 17px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: transform 0.12s ease, background-color 0.15s ease;
+        text-decoration: none;
+      }
+
+      .primary-btn:hover {
+        background: var(--accent-hover);
+      }
+
+      .primary-btn:active {
+        transform: scale(0.98);
+        background: var(--accent-pressed);
+      }
+
+      .status-hint {
+        margin: 14px 0 0;
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--text-secondary);
+        min-height: 20px;
+        word-break: keep-all;
+      }
+
+      .secondary-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 18px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        text-decoration: none;
+        padding: 8px 12px;
+        border-radius: 10px;
+      }
+
+      .secondary-link:hover {
+        color: var(--text-primary);
+        background: var(--surface-elevated);
+      }
+
+      /* Bottom Sheet for iOS / Manual Guide */
+      .sheet-backdrop {
+        position: fixed;
+        inset: 0;
+        background: var(--sheet-backdrop);
+        display: none;
+        align-items: flex-end;
+        justify-content: center;
+        padding: 16px;
+        padding-bottom: max(16px, env(safe-area-inset-bottom));
+        z-index: 100;
+      }
+
+      .sheet-backdrop.open {
+        display: flex;
+      }
+
+      .sheet {
+        width: 100%;
+        max-width: 420px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 24px 20px 20px;
+        text-align: left;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      }
+
+      .sheet h2 {
+        margin: 0 0 8px;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .sheet p {
+        margin: 0 0 16px;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--text-secondary);
+        word-break: keep-all;
+      }
+
+      .steps {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .steps li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: var(--surface-elevated);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.45;
+      }
+
+      .step-num {
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sheet-close {
+        width: 100%;
+        height: 48px;
+        border: 0;
+        border-radius: 14px;
+        background: var(--surface-elevated);
+        color: var(--text-primary);
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <img
+        class="app-icon"
+        src="./icons/icon-192.png"
+        alt="Zone Recovery 앱 아이콘"
+        width="88"
+        height="88"
+      />
+      <div id="envBadge" class="badge">웹앱 설치</div>
+      <h1>Zone Recovery</h1>
+      <p class="subtitle">
+        버튼 한 번으로 스마트폰 홈 화면에 설치하고<br />
+        네이티브 앱처럼 바로 열어보세요.
+      </p>
+
+      <button id="installBtn" class="primary-btn" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12" />
+          <path d="m7 10 5 5 5-5" />
+          <path d="M5 20h14" />
+        </svg>
+        <span id="installBtnText">앱 설치하기</span>
+      </button>
+
+      <p id="statusHint" class="status-hint"></p>
+
+      <a class="secondary-link" href="https://jjundev.github.io/project-chris/">
+        설치 없이 웹으로 바로 열기 →
+      </a>
+    </main>
+
+    <div id="guideBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <div class="sheet">
+        <h2 id="guideTitle">홈 화면에 추가하기</h2>
+        <p id="guideDesc"></p>
+        <ol id="guideSteps" class="steps"></ol>
+        <button id="guideCloseBtn" class="sheet-close" type="button">확인</button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var APP_URL = 'https://jjundev.github.io/project-chris/';
+        var installBtn = document.getElementById('installBtn');
+        var installBtnText = document.getElementById('installBtnText');
+        var envBadge = document.getElementById('envBadge');
+        var statusHint = document.getElementById('statusHint');
+        var guideBackdrop = document.getElementById('guideBackdrop');
+        var guideTitle = document.getElementById('guideTitle');
+        var guideDesc = document.getElementById('guideDesc');
+        var guideSteps = document.getElementById('guideSteps');
+        var guideCloseBtn = document.getElementById('guideCloseBtn');
+
+        var ua = navigator.userAgent || '';
+        var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var isAndroid = /Android/i.test(ua);
+        var isInApp = /KAKAOTALK|Instagram|NAVER|Line|FBAN|FBAV|DaumApps/i.test(ua);
+
+        var deferredPrompt = null;
+        var isInstalled = false;
+
+        function setInstalledState() {
+          isInstalled = true;
+          envBadge.textContent = '설치 완료';
+          envBadge.classList.add('installed');
+          installBtnText.textContent = 'Zone Recovery 열기';
+          statusHint.textContent = '홈 화면에 앱이 설치되었어요.';
+        }
+
+        function openGuide(title, desc, steps) {
+          guideTitle.textContent = title;
+          guideDesc.textContent = desc;
+          guideSteps.innerHTML = '';
+          steps.forEach(function (text, idx) {
+            var li = document.createElement('li');
+            li.innerHTML = '<span class="step-num">' + (idx + 1) + '</span><span>' + text + '</span>';
+            guideSteps.appendChild(li);
+          });
+          guideBackdrop.classList.add('open');
+        }
+
+        guideCloseBtn.addEventListener('click', function () {
+          guideBackdrop.classList.remove('open');
+        });
+        guideBackdrop.addEventListener('click', function (e) {
+          if (e.target === guideBackdrop) {
+            guideBackdrop.classList.remove('open');
+          }
+        });
+
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          deferredPrompt = e;
+          envBadge.textContent = '바로 설치 가능';
+          statusHint.textContent = '버튼을 누르면 바로 설치 팝업이 열려요.';
+        });
+
+        window.addEventListener('appinstalled', function () {
+          deferredPrompt = null;
+          setInstalledState();
+        });
+
+        // Initial environment hints
+        if (isInApp && isAndroid) {
+          envBadge.textContent = 'Chrome에서 열기 필요';
+          installBtnText.textContent = 'Chrome으로 열어 설치하기';
+        } else if (isIOS) {
+          envBadge.textContent = 'iOS 웹앱 설치';
+        }
+
+        installBtn.addEventListener('click', async function () {
+          if (isInstalled) {
+            window.location.href = APP_URL;
+            return;
+          }
+
+          // 1. Native one-tap PWA install (Android Chrome, Samsung Internet, Edge, Desktop Chrome)
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+            try {
+              var choice = await deferredPrompt.userChoice;
+              if (choice && choice.outcome === 'accepted') {
+                setInstalledState();
+              } else {
+                statusHint.textContent = '설치가 취소되었어요. 원할 때 다시 눌러주세요.';
+              }
+            } catch (_) {}
+            deferredPrompt = null;
+            return;
+          }
+
+          // 2. Android in-app browser -> jump directly to Chrome
+          if (isInApp && isAndroid) {
+            var target = window.location.host + window.location.pathname;
+            window.location.href =
+              'intent://' + target + '#Intent;scheme=https;package=com.android.chrome;end';
+            return;
+          }
+
+          // 3. iOS in-app browser -> guide to open in Safari
+          if (isInApp && isIOS) {
+            openGuide(
+              'Safari에서 열어주세요',
+              '인앱 브라우저에서는 홈 화면 설치가 제한돼요. Safari로 열면 바로 추가할 수 있어요.',
+              [
+                '화면 우측 하단 또는 상단의 메뉴에서 <strong>Safari로 열기</strong>를 눌러주세요.',
+                'Safari 하단의 <strong>공유 버튼(⎙)</strong>을 누른 뒤 <strong>홈 화면에 추가</strong>를 선택하세요.',
+              ]
+            );
+            return;
+          }
+
+          // 4. iOS Safari -> 2-step Add to Home Screen guide
+          if (isIOS) {
+            openGuide(
+              '아이폰 홈 화면에 설치하기',
+              'iOS 정책상 버튼으로 자동 설치가 불가해 Safari 메뉴에서 2번만 눌러주세요.',
+              [
+                'Safari 하단 중앙의 <strong>공유 버튼(⎙)</strong>을 눌러주세요.',
+                '메뉴에서 <strong>홈 화면에 추가</strong>를 누르고 우측 상단 <strong>추가</strong>를 선택하세요.',
+              ]
+            );
+            return;
+          }
+
+          // 5. Fallback (already installed or browser menu install)
+          openGuide(
+            '브라우저 메뉴에서 설치하기',
+            '이미 설치되어 있거나 자동 설치 팝업이 준비되지 않았어요.',
+            [
+              '브라우저 우측 상단 <strong>메뉴(⋮)</strong> 또는 주소창의 <strong>설치 아이콘</strong>을 눌러주세요.',
+              '<strong>앱 설치</strong> 또는 <strong>홈 화면에 추가</strong>를 선택하면 완료돼요.',
+            ]
+          );
+        });
+      })();
+    </script>
+  </body>
+</html>
